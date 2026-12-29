@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+onlyBuiltDependencies:
+  - '@prisma/engines'
+  - prisma
+  - sharp
+  - esbuild
+overrides:
+  'effect@3': ^3.22.1
+  'mysql2@3': ^3.25.0

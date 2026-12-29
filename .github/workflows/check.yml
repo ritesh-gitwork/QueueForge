@@ -1,0 +1,53 @@
+name: QueueForge
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: forge
+          POSTGRES_PASSWORD: qf_local
+          POSTGRES_DB: forge
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U forge" --health-interval 5s --health-timeout 3s --health-retries 20
+      mailpit:
+        image: axllent/mailpit:v1.27
+        ports: ["1025:1025"]
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: cp .env.example .env && pnpm install --frozen-lockfile
+      - run: pnpm db:migrate
+      - run: pnpm lint && pnpm typecheck
+      - run: pnpm test && pnpm test:integration
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: |
+          pnpm dev > /tmp/services.log 2>&1 &
+          curl --retry 30 --retry-delay 2 --retry-connrefused -fsS http://localhost:5173/api/v1/ready
+          pnpm test:e2e || { tail -100 /tmp/services.log; exit 1; }
+      - run: pnpm audit --prod --audit-level critical
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --wait --scale worker=2
+      - run: curl --retry 10 --retry-all-errors --retry-delay 2 -fsS http://localhost:8090/api/v1/ready
+      - uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: queueforge-server:local
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'

@@ -1,0 +1,1461 @@
+{
+  "info": {
+    "name": "QueueForge",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8090/api/v1"
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "projectId",
+      "value": ""
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /ready",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/ready",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/metrics",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /auth/register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"developer@example.com\",\n  \"password\": \"replace-this-local-example\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"developer@example.com\",\n  \"password\": \"replace-this-local-example\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /auth/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /auth/sessions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/sessions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DELETE /auth/sessions/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/auth/sessions/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /projects",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/projects",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sandbox\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /projects",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/projects",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /projects/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/projects/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH /projects/{id}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/projects/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /team",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/team",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /team",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/team",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"member@example.com\",\n  \"role\": \"VIEWER\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /team/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/team/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /audit",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/audit",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /api-keys",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api-keys",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /api-keys",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api-keys",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Local app\",\n  \"scopes\": [\n    \"read\",\n    \"jobs\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api-keys/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api-keys/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /queues",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/queues",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"default\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /queues",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/queues",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /queues/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/queues/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH /queues/{id}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/queues/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rate\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /queues/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/queues/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /queues/{id}/stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/queues/{{id}}/stats",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /queues/{id}/pause",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/queues/{{id}}/pause",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /queues/{id}/resume",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/queues/{{id}}/resume",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /queues/{id}/drain",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/queues/{{id}}/drain",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /jobs",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"queue\": \"default\",\n  \"name\": \"process-data\",\n  \"payload\": {\n    \"values\": [\n      1,\n      2,\n      3\n    ]\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /jobs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /jobs/bulk",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/bulk",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jobs\": [\n    {\n      \"queue\": \"default\",\n      \"name\": \"process-data\",\n      \"payload\": {\n        \"values\": [\n          1,\n          2,\n          3\n        ]\n      }\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /jobs/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DELETE /jobs/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/jobs/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /jobs/{id}/replay",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/{{id}}/replay",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /dead-letters",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dead-letters",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /dead-letters/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dead-letters/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /dead-letters/{id}/replay",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/dead-letters/{{id}}/replay",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /dead-letters/replay-bulk",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/dead-letters/replay-bulk",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ids\": [\n    \"00000000-0000-4000-8000-000000000000\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /jobs/{id}/retry",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/{{id}}/retry",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /jobs/{id}/cancel",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/{{id}}/cancel",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"Superseded\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /jobs/{id}/priority",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/jobs/{{id}}/priority",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"priority\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /jobs/{id}/reschedule",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/jobs/{{id}}/reschedule",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"scheduledAt\": \"2030-01-01T00:00:00Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /jobs/{id}/attempts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs/{{id}}/attempts",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /jobs/{id}/history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs/{{id}}/history",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /logs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/logs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /jobs/{id}/logs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs/{{id}}/logs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /workers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/workers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /workers/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/workers/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /workers/{id}/metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/workers/{{id}}/metrics",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /workers/{id}/drain",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/workers/{{id}}/drain",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /schedules",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/schedules",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /schedules",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/schedules",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"queue\": \"default\",\n  \"name\": \"process-data\",\n  \"payload\": {\n    \"values\": [\n      1,\n      2,\n      3\n    ]\n  },\n  \"cron\": \"0 9 * * *\",\n  \"timezone\": \"UTC\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /schedules/preview",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/schedules/preview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"queue\": \"default\",\n  \"name\": \"process-data\",\n  \"payload\": {\n    \"values\": [\n      1,\n      2,\n      3\n    ]\n  },\n  \"intervalMs\": 60000\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /schedules/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/schedules/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH /schedules/{id}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/schedules/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /schedules/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/schedules/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /schedules/{id}/pause",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/schedules/{{id}}/pause",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /schedules/{id}/resume",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/schedules/{{id}}/resume",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /schedules/{id}/run",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/schedules/{{id}}/run",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /analytics/overview",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics/overview",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /analytics/throughput",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics/throughput",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /analytics/latency",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics/latency",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /analytics/failures",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics/failures",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /analytics/workers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics/workers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /analytics/queues",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics/queues",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Project-Id",
+            "value": "{{projectId}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiKey}}"
+          }
+        ]
+      }
+    }
+  ]
+}

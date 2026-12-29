@@ -1,0 +1,120 @@
+x-config: &config
+  DATABASE_URL: postgresql://forge:${POSTGRES_PASSWORD:-qf_local}@postgres:5432/forge
+  REDIS_URL: redis://redis:6379
+  ORIGIN: ${COMPOSE_ORIGIN:-http://localhost:8090}
+  SECURE_COOKIES: ${SECURE_COOKIES:-false}
+  WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-5}
+  WORKER_QUEUES: ${WORKER_QUEUES:-*}
+  WORKER_HEARTBEAT_INTERVAL: ${WORKER_HEARTBEAT_INTERVAL:-5000}
+  WORKER_OFFLINE_MS: ${WORKER_OFFLINE_MS:-20000}
+  JOB_LEASE_DURATION: ${JOB_LEASE_DURATION:-30000}
+  MAX_STALLS: ${MAX_STALLS:-3}
+  SMTP_HOST: mailpit
+  WEBHOOK_URL: http://demo-webhook:4002/events
+x-service: &service
+  image: queueforge-server:local
+  pull_policy: never
+  environment: *config
+  restart: unless-stopped
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+  healthcheck:
+    test: ["CMD","node","-e","process.kill(1,0)"]
+    interval: 20s
+    timeout: 5s
+    retries: 3
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-qf_local}
+      POSTGRES_DB: forge
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","forge"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    volumes: ["cache:/data"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    image: queueforge-server:local
+    pull_policy: never
+    environment: *config
+    command: node dist/packages/database/migrate.js
+    depends_on:
+      postgres: {condition: service_healthy}
+  api:
+    <<: *service
+    build: {context: ., target: server}
+    environment:
+      <<: *config
+      INTERNAL_METRICS: "true"
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4000/api/v1/ready').then(r=>process.exit(+!r.ok))"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  worker:
+    <<: *service
+    command: node dist/apps/worker/index.js
+    stop_grace_period: 65s
+  scheduler:
+    <<: *service
+    command: node dist/apps/scheduler/index.js
+  recovery:
+    <<: *service
+    command: node dist/apps/recovery/index.js
+  realtime:
+    <<: *service
+    command: node dist/apps/realtime/index.js
+  demo-webhook:
+    <<: *service
+    command: node dist/apps/demo-webhook/index.js
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports: ["127.0.0.1:8026:8025"]
+  dashboard:
+    build: {context: ., target: dashboard}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","wget","-Y","off","-q","-O","/dev/null","http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+  nginx:
+    image: nginxinc/nginx-unprivileged:1.29-alpine
+    restart: unless-stopped
+    depends_on:
+      dashboard: {condition: service_healthy}
+      api: {condition: service_healthy}
+      realtime: {condition: service_started}
+    volumes: ["./infrastructure/nginx/proxy.conf:/etc/nginx/conf.d/default.conf:ro"]
+    ports: ["127.0.0.1:8090:8080"]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    volumes: ["./infrastructure/prometheus/config.yml:/etc/prometheus/prometheus.yml:ro","metrics:/prometheus"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.3.1
+    profiles: [monitoring]
+    volumes: ["./infrastructure/grafana:/etc/grafana/provisioning:ro","grafana:/var/lib/grafana"]
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  pg:
+  cache:
+  metrics:
+  grafana:

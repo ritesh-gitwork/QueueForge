@@ -1,0 +1,195 @@
+{
+  "uid": "queueforge",
+  "title": "QueueForge",
+  "schemaVersion": 39,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "jobs enqueued total",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_jobs_enqueued_total"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "jobs completed total",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_jobs_completed_total"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "jobs failed total",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_jobs_failed_total"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "jobs retried total",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_jobs_retried_total"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "jobs dead total",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_jobs_dead_total"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "job duration seconds",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_job_duration_seconds"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "job wait seconds",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_job_wait_seconds"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "queue depth",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_queue_depth"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "workers online",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_workers_online"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "worker active jobs",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_worker_active_jobs"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "scheduler lag seconds",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "queueforge_scheduler_lag_seconds"
+        }
+      ]
+    }
+  ]
+}

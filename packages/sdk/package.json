@@ -1,0 +1,1 @@
+{"name":"@queueforge/sdk","type":"module","version":"0.1.0","main":"dist/index.js","types":"dist/index.d.ts","files":["dist"],"dependencies":{"socket.io-client":"^4.8.1"},"scripts":{"build":"tsc --strict --skipLibCheck --module NodeNext --target ES2022 --outDir dist --declaration src/index.ts"}}

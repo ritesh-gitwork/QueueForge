@@ -1,0 +1,272 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+}
+enum Role {
+ OWNER
+ ADMIN
+ DEVELOPER
+ VIEWER
+}
+enum Status {
+ WAITING
+ DELAYED
+ ACTIVE
+ COMPLETED
+ FAILED
+ RETRYING
+ DEAD
+ CANCEL_REQUESTED
+ CANCELLED
+}
+model User {
+ id String @id @default(uuid())
+ email String @unique
+ password String
+ sessions Session[]
+ memberships ProjectMember[]
+}
+model Session {
+ id String @id @default(uuid())
+ userId String
+ user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+ digest String @unique
+ refresh String @unique
+ expires DateTime
+ refreshExpires DateTime
+ createdAt DateTime @default(now())
+}
+model Project {
+ id String @id @default(uuid())
+ name String
+ environment String @default("Development")
+ members ProjectMember[]
+ queues Queue[]
+ keys ApiKey[]
+ workers Worker[]
+ audit AuditLog[]
+}
+model ProjectMember {
+ userId String
+ user User @relation(fields:[userId],references:[id])
+ projectId String
+ project Project @relation(fields:[projectId],references:[id])
+ role Role
+ @@id([projectId,userId])
+ @@index([userId])
+}
+model ApiKey {
+ id String @id @default(uuid())
+ projectId String
+ project Project @relation(fields:[projectId],references:[id])
+ name String
+ digest String @unique
+ scopes String[]
+ expires DateTime
+ createdAt DateTime @default(now())
+}
+model Queue {
+ id String @id @default(uuid())
+ projectId String
+ project Project @relation(fields:[projectId],references:[id])
+ name String
+ paused Boolean @default(false)
+ archived Boolean @default(false)
+ concurrency Int @default(10)
+ rate Int @default(0)
+ tokens Float @default(0)
+ refill DateTime?
+ priority Int @default(3)
+ agingMs Int @default(300000)
+ maxAttempts Int @default(3)
+ timeout Int @default(60000)
+ backoff Json @default("{\"type\":\"jitter\",\"delay\":1000,\"maxDelay\":60000}")
+ retentionDays Int @default(30)
+ jobs Job[]
+ schedules Schedule[]
+ metrics QueueMetric[]
+ @@unique([projectId,name])
+ @@unique([projectId,id])
+}
+model Job {
+ id String @id @default(uuid())
+ seq BigInt @unique @default(autoincrement())
+ projectId String
+ queueId String
+ queue Queue @relation(fields:[projectId,queueId],references:[projectId,id])
+ name String
+ payload Json
+ priority Int
+ status Status
+ maxAttempts Int
+ attemptsMade Int @default(0)
+ backoff Json
+ scheduledAt DateTime
+ createdAt DateTime @default(now())
+ startedAt DateTime?
+ completedAt DateTime?
+ duration Int?
+ workerId String?
+ worker Worker? @relation(fields:[workerId],references:[id])
+ result Json?
+ error String?
+ progress Int @default(0)
+ timeout Int
+ idempotencyKey String?
+ metadata Json
+ tags String[]
+ traceId String @default(uuid())
+ version Int @default(1)
+ token String? @unique
+ leaseUntil DateTime?
+ stalls Int @default(0)
+ replayOf String?
+ attempts JobAttempt[]
+ history JobStateTransition[]
+ logs JobLog[]
+ dead DeadLetter?
+ occurrence ScheduleOccurrence?
+ @@unique([projectId,idempotencyKey])
+ @@index([queueId,status,seq])
+ @@index([projectId,status,createdAt])
+ @@index([projectId,seq])
+ @@index([status,scheduledAt])
+ @@index([status,leaseUntil])
+ @@index([workerId,status])
+ @@index([completedAt])
+}
+model JobAttempt {
+ id String @id
+ jobId String
+ job Job @relation(fields:[jobId],references:[id],onDelete:Cascade)
+ workerId String
+ number Int
+ startedAt DateTime
+ endedAt DateTime?
+ duration Int?
+ error String?
+ status Status
+ @@unique([jobId,number])
+ @@index([startedAt])
+}
+model JobStateTransition {
+ id Int @id @default(autoincrement())
+ jobId String
+ job Job @relation(fields:[jobId],references:[id],onDelete:Cascade)
+ status Status
+ reason String
+ actor String?
+ createdAt DateTime @default(now())
+ @@index([jobId,id])
+ @@index([status,createdAt])
+}
+model JobLog {
+ id Int @id @default(autoincrement())
+ jobId String
+ job Job @relation(fields:[jobId],references:[id],onDelete:Cascade)
+ workerId String?
+ level String
+ message String
+ metadata Json
+ createdAt DateTime @default(now())
+ @@index([jobId,id])
+ @@index([createdAt])
+}
+model Worker {
+ id String @id
+ projectId String
+ project Project @relation(fields:[projectId],references:[id])
+ hostname String
+ pid Int
+ queues String[]
+ concurrency Int
+ status String
+ draining Boolean @default(false)
+ lastHeartbeat DateTime
+ uptime Int
+ cpu Float
+ memory Float
+ processed Int @default(0)
+ failed Int @default(0)
+ totalMs Float @default(0)
+ active Int @default(0)
+ jobs Job[]
+ samples WorkerHeartbeat[]
+ @@index([projectId,lastHeartbeat])
+}
+model WorkerHeartbeat {
+ id Int @id @default(autoincrement())
+ workerId String
+ worker Worker @relation(fields:[workerId],references:[id],onDelete:Cascade)
+ createdAt DateTime @default(now())
+ cpu Float
+ memory Float
+ active Int
+ @@index([workerId,createdAt])
+}
+model Schedule {
+ id String @id @default(uuid())
+ queueId String
+ queue Queue @relation(fields:[queueId],references:[id])
+ name String
+ payload Json
+ cron String?
+ intervalMs Int?
+ timezone String
+ start DateTime
+ end DateTime?
+ limit Int?
+ executions Int @default(0)
+ paused Boolean @default(false)
+ deleted Boolean @default(false)
+ policy String
+ catchUp Int
+ next DateTime?
+ occurrences ScheduleOccurrence[]
+ @@index([paused,next])
+ @@index([queueId])
+}
+model ScheduleOccurrence {
+ scheduleId String
+ schedule Schedule @relation(fields:[scheduleId],references:[id])
+ due DateTime
+ jobId String? @unique
+ job Job? @relation(fields:[jobId],references:[id],onDelete:SetNull)
+ createdAt DateTime @default(now())
+ @@id([scheduleId,due])
+}
+model DeadLetter {
+ jobId String @id
+ job Job @relation(fields:[jobId],references:[id],onDelete:Cascade)
+ reason String
+ stack String?
+ createdAt DateTime @default(now())
+ @@index([createdAt])
+}
+model OutboxEvent {
+ id Int @id @default(autoincrement())
+ jobId String
+ projectId String
+ type String
+ createdAt DateTime @default(now())
+}
+model AuditLog {
+ id Int @id @default(autoincrement())
+ projectId String
+ project Project @relation(fields:[projectId],references:[id])
+ actor String
+ action String
+ createdAt DateTime @default(now())
+ @@index([projectId,id])
+}
+model QueueMetric {
+ id Int @id @default(autoincrement())
+ queueId String
+ queue Queue @relation(fields:[queueId],references:[id],onDelete:Cascade)
+ depth Int
+ active Int
+ createdAt DateTime @default(now())
+ @@index([queueId,createdAt])
+}
