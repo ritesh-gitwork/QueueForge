@@ -1,0 +1,210 @@
+header {
+  padding: 0 24px;
+  background: var(--side);
+}
+.demo-bar,
+main {
+  width: 100%;
+  max-width: 1280px;
+  margin: auto;
+}
+.demo-bar {
+  max-width: 1232px;
+}
+.brand span {
+  margin-left: 4px;
+  padding: 3px 8px;
+  background: var(--active);
+  color: var(--accent);
+  border-radius: 6px;
+  font-size: 11px;
+  letter-spacing: 0;
+  font-weight: 550;
+}
+.demo-bar a {
+  color: var(--text);
+  gap: 7px;
+}
+main {
+  padding: 30px 24px;
+}
+.intro p {
+  margin-top: 6px;
+}
+.intro .row {
+  gap: 8px;
+}
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(300px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.metric strong {
+  margin: 10px 0 4px;
+}
+.metric {
+  background: linear-gradient(
+    120deg,
+    var(--panel),
+    color-mix(in srgb, var(--panel) 98%, var(--accent))
+  );
+}
+.job-panel td code {
+  display: block;
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--dim);
+}
+.job-panel tbody button {
+  font-weight: 550;
+}
+.job-panel td progress {
+  display: block;
+  margin-top: 5px;
+  width: 75px;
+}
+.job-panel p {
+  margin-bottom: 14px;
+  color: var(--yellow);
+}
+.job-panel select {
+  font-size: 12px;
+}
+.job-panel .scroll {
+  max-height: 520px;
+  scrollbar-width: thin;
+}
+.job-panel thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.actions {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.actions .plain {
+  color: var(--muted);
+  padding: 8px;
+}
+.activity button {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  padding: 9px 0;
+  background: none;
+  border: none;
+  text-align: left;
+  white-space: normal;
+  justify-content: start;
+}
+.activity button:hover span,
+.job-panel tr:hover button {
+  color: var(--accent);
+}
+.activity small {
+  display: block;
+  font-weight: 400;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+.activity i {
+  flex: none;
+  display: block;
+  background: currentColor;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+}
+.activity code {
+  white-space: nowrap;
+  margin-left: auto;
+  font-size: 10px;
+}
+footer {
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.modal form p {
+  margin-top: -10px;
+}
+@media (max-width: 960px) {
+  .demo-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 660px) {
+  header {
+    padding: 0 12px;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .brand img {
+    width: 24px;
+    height: 24px;
+  }
+  .demo-bar a svg:last-child {
+    display: none;
+  }
+  .demo-bar .row {
+    gap: 4px;
+  }
+  .demo-bar .brand span {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+  main {
+    padding: 22px 12px;
+  }
+  .job-panel th,
+  .job-panel td {
+    padding: 11px 6px;
+  }
+  .job-panel th:nth-child(3),
+  .job-panel td:nth-child(3),
+  .job-panel th:nth-child(5),
+  .job-panel td:nth-child(5) {
+    display: none;
+  }
+  .metric strong {
+    font-size: 25px;
+  }
+  .metric .row {
+    gap: 6px;
+  }
+  .metric small {
+    font-size: 11px;
+  }
+  .intro .row {
+    width: 100%;
+  }
+  .intro .row button {
+    flex: 1;
+  }
+  .job-panel th:last-of-type {
+    border-radius: 0;
+  }
+  .intro .row,
+  .actions {
+    gap: 6px;
+  }
+  .actions button,
+  .intro button {
+    padding: 8px 9px;
+  }
+}
+@media (max-width: 380px) {
+  .demo-bar .row button {
+    display: none;
+  }
+  .job-panel th:nth-child(4),
+  .job-panel td:nth-child(4) {
+    display: none;
+  }
+}

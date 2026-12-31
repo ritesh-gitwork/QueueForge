@@ -4,6 +4,10 @@
 
 QueueForge is a TypeScript background job platform with an original queue engine. Submit a job through the dashboard, SDK or HTTP API. Inspect every attempt, cancel work, schedule recurring tasks and recover expired leases. PostgreSQL is the durable authority. Redis indexes pending jobs and distributes live notifications.
 
+**[Try QueueForge in your browser](https://ritesh-gitwork.github.io/QueueForge/)** · [Source for the demo](apps/dashboard/demo)
+
+The free interactive demo runs six sample jobs in two browser worker slots. Open **simulate-failure** to inspect its retry, or pause the queue and submit jobs at different priorities. Your work stays in the tab and resets on reload. The demo shares QueueForge’s transition rules and backoff calculations. Use the Docker stack below for the distributed engine, durable storage, accounts and API.
+
 ![QueueForge dashboard, showing a real seeded project](docs/screenshots/dashboard.png)
 
 [Sign-in screen](docs/screenshots/login.png) · [Mobile overview](docs/screenshots/mobile.png) · [HTTP reference](docs/api-reference.md) · [SDK guide](docs/sdk-guide.md) · [Test evidence](TEST_REPORT.md)

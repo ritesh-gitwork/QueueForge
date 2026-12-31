@@ -1,0 +1,59 @@
+name: Publish browser demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'apps/dashboard/demo/**'
+      - 'apps/dashboard/public/forge.svg'
+      - 'apps/dashboard/src/components/ui/**'
+      - 'apps/dashboard/src/style.css'
+      - 'apps/dashboard/src/lib.tsx'
+      - 'packages/shared/**'
+      - 'tests/pages/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+
+permissions:
+  contents: read
+concurrency:
+  group: queueforge-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm build:demo
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:demo
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/dashboard/demo/dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish verified demo
+        id: deployment
+        uses: actions/deploy-pages@v4

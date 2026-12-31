@@ -25,3 +25,11 @@ All 11 implementation phases have local code and verification evidence. The fina
 - The live OpenAPI paths and methods matched 67 Postman requests. The production dependency audit reported zero known advisories.
 - No hosted CI, Trivy scan, optional 100,000-job stress test or deployment to an external service was performed. See [the audit](FINAL_AUDIT_REPORT.md) and [remaining limitations](KNOWN_ISSUES.md).
 - Before public use, restrict registration, enforce shared limits, review tenant and network isolation, run the image scan and rehearse database restoration. A portfolio demo can run locally now.
+
+## Free public browser demo
+
+Added an independent GitHub Pages build in apps/dashboard/demo, its deployment workflow in .github/workflows/pages.yml and three browser checks in tests/pages. The demo shares the project's transition and retry rules, runs handlers in browser workers and keeps state in the current tab. The distributed stack continues to run separately through Docker Compose. No hosted database or paid compute is required for the demo.
+
+The local production demo build, TypeScript and lint passed. All three demo tests passed, including offline execution with the HTML document supplied from disk to Chromium through Playwright. The Pages workflow also checks direct file navigation on the GitHub runner. See [deployment instructions](docs/deployment.md) for the public URL and release steps.
+
+The initial full-stack GitHub Actions run for 0c2dc8a passed the verification job. The container job exited with an error at the Trivy step. Review the scan before publishing server images. This workflow is independent of the static demo.

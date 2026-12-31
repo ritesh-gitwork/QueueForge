@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "concurrently -k -n api,worker,scheduler,recovery,realtime,webhook,web 'tsx watch apps/api/index.ts' 'tsx watch apps/worker/index.ts' 'tsx watch apps/scheduler/index.ts' 'tsx watch apps/recovery/index.ts' 'tsx watch apps/realtime/index.ts' 'tsx watch apps/demo-webhook/index.ts' 'pnpm web'",
     "web": "vite apps/dashboard",
+    "build:demo": "vite build apps/dashboard/demo && node apps/dashboard/demo/offline.mjs",
+    "test:demo": "playwright test --config tests/pages/playwright.config.ts",
     "generate": "PRISMA_SCHEMA_ENGINE_BINARY=/bin/false prisma generate --schema packages/database/schema.prisma",
     "db:migrate": "pnpm generate && tsx packages/database/migrate.ts",
     "db:seed": "tsx packages/database/seed.ts",
