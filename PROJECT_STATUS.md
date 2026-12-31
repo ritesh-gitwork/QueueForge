@@ -33,3 +33,5 @@ Added an independent GitHub Pages build in apps/dashboard/demo, its deployment w
 The local production demo build, TypeScript and lint passed. All three demo tests passed, including offline execution with the HTML document supplied from disk to Chromium through Playwright. The Pages workflow also checks direct file navigation on the GitHub runner. See [deployment instructions](docs/deployment.md) for the public URL and release steps.
 
 The initial full-stack GitHub Actions run for 0c2dc8a passed the verification job. The container job exited with an error at the Trivy step. Review the scan before publishing server images. This workflow is independent of the static demo.
+
+The [first Pages deployment](https://github.com/ritesh-gitwork/QueueForge/actions/runs/52939587258) passed its build, Chromium and deployment jobs for 3765451. GitHub returned [the public HTTPS URL](https://ritesh-gitwork.github.io/QueueForge/). A separate job uses that deployment URL to verify the hosted worker and controls with Playwright. The Docker image scan remains separate from the browser demo.

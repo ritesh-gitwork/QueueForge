@@ -1,6 +1,6 @@
 # Verification report
 
-All results below refer to local runs on this cloud machine. No public deployment or hosted CI execution was performed.
+The table covers full-stack verification on the development cloud machine. See the separate browser demo results below for GitHub Pages.
 
 | Check | Result |
 | --- | --- |
@@ -52,6 +52,10 @@ Early integration runs on this shared machine timed out during process startup a
 
 The final container rollout passed all four browser scenarios again. With five workers and two schedulers, the restart script removed the two Redis sorted sets for a paused queue, confirmed the API was unavailable during PostgreSQL downtime and resumed the queue after recovery. The accepted job completed on its first attempt and returned the expected mean of 10 for inputs 8 and 12. A final readiness call reported both data services online.
 
+## Public demo
+
+[The Pages workflow](https://github.com/ritesh-gitwork/QueueForge/actions/runs/52939587258) passed the demo build, all three browser tests and deployment. These additional tests cover worker execution, delayed and retried jobs, replay and cancellation, responsive layout and offline operation. The [public site](https://ritesh-gitwork.github.io/QueueForge/) runs entirely in a browser tab. The server stack and its Docker images are separate.
+
 ## Remaining verification
 
-Hosted GitHub Actions and Trivy have not run here. The optional 100,000-job scenario, prolonged soak tests, full browser matrix and managed failover have not been run. The release review and operating constraints are in FINAL_AUDIT_REPORT.md and KNOWN_ISSUES.md.
+GitHub's full-stack verification job passed for 0c2dc8a. The separate container job failed at the Trivy step. The step's exit status alone does not establish the cause. The optional 100,000-job scenario, prolonged soak tests, full browser matrix and managed failover have not been run. The release review and operating constraints are in FINAL_AUDIT_REPORT.md and KNOWN_ISSUES.md.

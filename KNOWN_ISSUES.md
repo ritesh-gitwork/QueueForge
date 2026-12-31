@@ -11,4 +11,4 @@
 - Logs and audit records serve different purposes. Successful project mutations write audit rows after the business transaction. A crash can lose the audit row or return an ambiguous response. Authentication actions and denied requests are outside this audit trail.
 - API keys can manage queue settings, pause and drain. Final queue deletion requires an administrator session. Worker drain stops new claims on that registration. It does not terminate the process.
 - The current single-page production bundle exceeds Vite's 500 kB warning threshold. Split the chart and developer tooling routes before serving constrained clients. A full keyboard, screen reader and browser compatibility audit remains open.
-- The workspace includes CI and matrix scripts. Hosted CI, container vulnerability scanning and a 100,000-job stress run have not been verified here.
+- The workspace includes CI and matrix scripts. The GitHub container job failed at the Trivy step. Investigate before distributing server images. The optional 100,000-job run remains unverified.
